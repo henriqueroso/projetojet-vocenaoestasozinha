@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Você não está sozinha</title>
+
+<style>
+
+:root{--bg:#faf6fb;--surface:#fff;--text:#2a1f33;--muted:#6b5b76;--accent:#6b2d8f;--accent-text:#fff;--soft:#efe3f6;--alert:#b3261e;--border:#dfd0e8;
+
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17111c;--surface:#221a2a;--text:#f1e9f6;--muted:#b9a8c6;--accent:#c79bea;--accent-text:#1a1020;--soft:#33243f;--alert:#ff8a80;--border:#3d2f4a;color-scheme:dark}}
+
+:root[data-theme="dark"]{--bg:#17111c;--surface:#221a2a;--text:#f1e9f6;--muted:#b9a8c6;--accent:#c79bea;--accent-text:#1a1020;--soft:#33243f;--alert:#ff8a80;--border:#3d2f4a;color-scheme:dark}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+
+header{background:var(--accent);color:var(--accent-text);padding:20px 16px 0}
+
+.wrap{max-width:860px;margin:0 auto}
+
+h1{font-size:1.5rem;margin:0 0 4px}
+
+.sub{margin:0 0 16px;opacity:.9;font-size:.95rem}
+
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+
+
+nav{display:flex;gap:4px;overflow-x:auto}
+
+nav button{flex:1;min-width:110px;background:transparent;color:var(--accent-text);border:0;padding:12px 10px;font-size:1rem;cursor:pointer;border-radius:10px 10px 0 0;opacity:.8}
+
+nav button[aria-selected="true"]{background:var(--bg);color:var(--accent);font-weight:700;opacity:1}
+
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+
+section[hidden]{display:none}
+
+h2{font-size:1.3rem;margin-top:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--accent)}
+
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin:16px 0}
+
+.help{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;flex-wrap:wrap}
+
+.help b{font-size:1.05rem}.help span{display:block;color:var(--muted);font-size:.9rem}
+
+.help a{background:var(--accent);color:var(--accent-text);text-decoration:none;padding:8px 16px;border-radius:8px;font-weight:700}
+
+.urgent{border-color:var(--alert)}
+
+#quiz label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+
+#quiz input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+
+.qbtn{margin-top:14px;background:var(--accent);color:var(--accent-text);border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:1rem}
+
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+
+details p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+
+footer{max-width:860px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:.85rem}
+
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+#sheet[hidden]{display:none}
+
+.box{background:var(--surface);color:var(--text);border-radius:16px;padding:20px;width:100%;max-width:420px;text-align:center}
+
+.box .num{font-size:2.6rem;font-weight:800;color:var(--accent);margin:4px 0}
+
+.box p{margin:0;color:var(--muted);font-size:.95rem}
+
+.box .row{display:flex;gap:8px;margin-top:16px}
+
+.box .row>*{flex:1;padding:12px;border-radius:10px;font-weight:700;font-size:1rem;border:1px solid var(--border);background:var(--soft);color:var(--text);text-decoration:none;cursor:pointer}
+
+.box .row .go{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+
+.box .close{margin-top:10px;background:none;border:0;color:var(--muted);cursor:pointer;font-size:.95rem;padding:8px}
+
+header{background:linear-gradient(135deg,#3f1760,#6b2d8f 55%,#9b2f8a);color:#fff;box-shadow:0 4px 18px rgba(63,23,96,.35)}
+
+nav button{color:#fff}
+
+.brand{display:flex;gap:12px;align-items:center}
+
+.logo{width:48px;height:48px;flex:none}
+
+h1{font-size:1.6rem;letter-spacing:-.01em}
+
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#3f1760 0%,#8e2f8f 60%,#d6457a 100%);color:#fff;border-radius:20px;padding:22px 20px;margin-bottom:24px;box-shadow:0 10px 28px rgba(107,45,143,.4)}
+
+.hero .sym{width:110px;height:110px;flex:none}
+
+.hero .txt{flex:1;min-width:230px}
+
+.hero h2{font-size:1.9rem;line-height:1.15;margin:0 0 6px;color:#fff}
+
+.hero p{margin:0 0 14px;font-size:1.02rem;opacity:.95}
+
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+.hero a{display:inline-block;text-decoration:none;font-weight:800;font-size:1.05rem;padding:13px 20px;border-radius:12px}
+
+.hero .b180{background:#fff;color:#4a1d6b}
+
+.hero .b190{background:#b3261e;color:#fff}
+
+.hero .b180,.hero .b190{animation:pulse 2.4s infinite}.hero .b190{animation-name:pulse190;animation-delay:1.2s}
+@keyframes pulse190{0%{box-shadow:0 0 0 0 rgba(255,30,20,1)}45%{box-shadow:0 0 0 16px rgba(255,30,20,0)}46%,100%{box-shadow:0 0 0 0 rgba(255,30,20,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}45%{box-shadow:0 0 0 14px rgba(255,255,255,0)}46%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+.card{border-top:4px solid var(--accent);transition:transform .15s,box-shadow .15s}
+
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(107,45,143,.18)}
+
+#quiz.card:hover{transform:none;box-shadow:none}
+
+h2{color:var(--accent)}
+
+.help{border-left:6px solid var(--accent)}
+
+.help.urgent{border-left-color:var(--alert);background:var(--soft)}
+
+.help a{padding:10px 20px;font-size:1.05rem}
+
+.note{font-size:1.02rem}
+
+@media (prefers-reduced-motion:reduce){.hero .b180,.hero .b190{animation:none}.card{transition:none}}
+
+ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}li{margin-bottom:4px}
+.help>div{flex:1;min-width:200px}
+#bag label{display:flex;gap:10px;padding:6px 0;cursor:pointer}#bag input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin-top:4px}
+footer a{color:var(--accent)}
+nav button{min-width:0;white-space:nowrap}
+@media (max-width:480px){nav button{font-size:.85rem;padding:10px 6px}}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.opt{background:var(--soft);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.opt:disabled{cursor:default;opacity:.7}
+.panel{margin-top:12px}.panel a{color:var(--accent);font-weight:700}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+.count{margin:4px 0 8px;color:var(--muted);font-size:.9rem}
+#guia{margin-bottom:24px}#guia h2{margin:0}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="wrap">
+
+  <div class="top">
+
+   <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path fill="#e9c8ff" d="M32 4C18 4 14 18 22 30L32 40 42 30C50 18 46 4 32 4Z"/><path fill="#6b2d8f" d="M32 12C24 12 22 20 27 27L32 33 37 27C42 20 40 12 32 12Z"/><path fill="#e9c8ff" d="M32 38 17 60 27 58 32 49 37 58 47 60Z"/></svg><div><h1>Você não está sozinha</h1><p class="sub">Violência contra a mulher: informação, direitos e apoio</p></div></div>
+
+  </div>
+
+  <nav role="tablist" aria-label="Seções">
+
+   <button role="tab" data-t="entenda" aria-selected="true">Entenda</button>
+
+   <button role="tab" data-t="direitos" aria-selected="false">Seus direitos</button>
+
+   <button role="tab" data-t="seguranca" aria-selected="false">Segurança</button>
+   <button role="tab" data-t="ajuda" aria-selected="false">Peça ajuda</button>
+
+  </nav>
+
+ </div>
+
+</header>
+
+
+<main>
+
+ <div class="hero">
+
+  <svg class="sym" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="3"/><circle cx="58" cy="46" r="19" fill="none" stroke="#fff" stroke-width="7"/><path d="M58 65V98M44 83H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g transform="translate(76 66) scale(.62)"><path fill="#e9c8ff" d="M32 4C18 4 14 18 22 30L32 40 42 30C50 18 46 4 32 4Z"/><path fill="#6b2d8f" d="M32 12C24 12 22 20 27 27L32 33 37 27C42 20 40 12 32 12Z"/><path fill="#e9c8ff" d="M32 38 17 60 27 58 32 49 37 58 47 60Z"/></g></svg>
+
+  <div class="txt">
+
+   <h2>A culpa não é sua.</h2>
+
+   <p>Violência contra a mulher é crime. A ajuda é gratuita, sigilosa e funciona 24 horas.</p>
+
+   <div class="btns"><a class="b180" href="tel:180">📞 Ligue 180</a><a class="b190" href="tel:190">🚨 Emergência 190</a></div>
+
+  </div>
+
+ </div>
+
+ <div class="card" id="guia">
+  <h2>Do que você precisa agora?</h2>
+  <div class="opts">
+   <button type="button" class="opt" aria-pressed="false" data-g="perigo">Estou em perigo</button>
+   <button type="button" class="opt" aria-pressed="false" data-g="duvida">Não sei se é violência</button>
+   <button type="button" class="opt" aria-pressed="false" data-g="denunciar">Quero denunciar ou me proteger</button>
+   <button type="button" class="opt" aria-pressed="false" data-g="amiga">Quero ajudar alguém</button>
+  </div>
+  <div class="note panel" id="gres" aria-live="polite" hidden></div>
+ </div>
+
+ <section id="entenda">
+
+  <h2>Entenda a violência</h2>
+
+  <p>Violência contra a mulher não é só agressão física. A Lei Maria da Penha reconhece seis formas de violência doméstica e familiar:</p>
+
+  <div class="grid">
+
+   <div class="card"><h3>Física</h3><p>Socos, empurrões, tapas, estrangulamento ou qualquer ato que machuque o corpo.</p></div>
+
+   <div class="card"><h3>Psicológica</h3><p>Humilhação, ameaças, controle, isolamento de amigos e família, chantagem emocional.</p></div>
+
+   <div class="card"><h3>Sexual</h3><p>Forçar relação sexual ou outros atos sem consentimento, inclusive dentro do casamento.</p></div>
+
+   <div class="card"><h3>Patrimonial</h3><p>Reter ou destruir documentos, dinheiro, bens ou instrumentos de trabalho.</p></div>
+
+   <div class="card"><h3>Moral</h3><p>Calúnia, difamação ou injúria: espalhar mentiras ou ofender a reputação da mulher.</p></div>
+   <div class="card"><h3>Vicária</h3><p>Agredir filhos, parentes, dependentes ou pessoas da rede de apoio para atingir a mulher. Incluída na lei em 2026.</p></div>
+
+  </div>
+
+  <div class="note"><b>Sinais de alerta:</b> ciúme extremo, controle do celular e das saídas, proibição de trabalhar ou estudar, ameaças, culpa constante. A violência costuma crescer aos poucos. Nada disso é normal, e a culpa nunca é da vítima.</div>
+
+  <h2 style="margin-top:28px">O ciclo da violência</h2>
+  <p>Toque em cada fase. Nem toda história segue essa ordem, e a violência pode ser constante.</p>
+  <div class="card" id="ciclo">
+   <div class="opts">
+    <button type="button" class="opt" aria-pressed="true" data-f="0">1. Tensão</button>
+    <button type="button" class="opt" aria-pressed="false" data-f="1">2. Explosão</button>
+    <button type="button" class="opt" aria-pressed="false" data-f="2">3. “Lua de mel” ↻</button>
+   </div>
+   <div class="note panel" id="fres" aria-live="polite"></div>
+  </div>
+  <h2 style="margin-top:28px">Também é violência fora de casa e na internet</h2>
+  <div class="grid">
+   <div class="card"><h3>Perseguição (stalking)</h3><p>Seguir, vigiar ou insistir em contato de forma repetida, ameaçando ou invadindo sua liberdade. É crime.</p></div>
+   <div class="card"><h3>Importunação sexual</h3><p>Toques, beijos forçados ou outros atos de cunho sexual sem consentimento, no transporte, em festas ou em qualquer lugar.</p></div>
+   <div class="card"><h3>Assédio sexual no trabalho</h3><p>Constranger para obter favor sexual usando posição de chefia ou superioridade.</p></div>
+   <div class="card"><h3>Imagens íntimas</h3><p>Divulgar fotos ou vídeos íntimos sem autorização é crime, mesmo que a imagem tenha sido enviada por você.</p></div>
+   <div class="card"><h3>Montagens com inteligência artificial</h3><p>Imagens ou áudios falsos usados para humilhar ou ameaçar também são violência. Guarde o link, o perfil e a data.</p></div>
+   <div class="card"><h3>Controle digital</h3><p>Exigir senhas, instalar aplicativo espião ou rastrear sua localização sem consentimento.</p></div>
+  </div>
+  <h2 style="margin-top:28px">Mito ou verdade?</h2>
+  <div class="card" id="jogo">
+   <progress id="jbar" max="6" value="0" aria-label="Progresso"></progress>
+   <p class="count" id="jnum"></p>
+   <p id="jq" style="color:var(--text);font-size:1.1rem;font-weight:600"></p>
+   <div class="opts"><button type="button" class="opt" data-a="0">Mito</button><button type="button" class="opt" data-a="1">Verdade</button></div>
+   <div class="note panel" id="jres" aria-live="polite" hidden></div>
+   <button type="button" class="qbtn" id="jnext" hidden>Próxima</button>
+  </div>
+  <h2 style="margin-top:28px">Isso é violência?</h2>
+
+  <p>Marque o que acontece no seu relacionamento. Nada é salvo nem enviado: as respostas ficam só neste aparelho e somem ao fechar a página.</p>
+
+  <div class="card" id="quiz">
+   <p class="count" id="qcount" aria-live="polite">Nenhuma situação marcada</p>
+
+   <label><input type="checkbox"> Ele controla seu celular, suas redes sociais ou com quem você fala?</label>
+
+   <label><input type="checkbox"> Ele te impede de ver amigos ou familiares?</label>
+
+   <label><input type="checkbox"> Ele te humilha, xinga ou faz você se sentir culpada o tempo todo?</label>
+
+   <label><input type="checkbox"> Ele controla seu dinheiro ou te impede de trabalhar ou estudar?</label>
+
+   <label><input type="checkbox" data-risk="1"> Ele já forçou você a fazer algo sexual que você não queria?</label>
+
+   <label><input type="checkbox" data-risk="1"> Ele já empurrou, bateu, apertou seu pescoço ou quebrou objetos perto de você?</label>
+
+   <label><input type="checkbox" data-risk="1"> Ele já ameaçou machucar você, seus filhos ou a si mesmo se você o deixar?</label>
+
+   <label><input type="checkbox" data-risk="1"> Você sente medo dele?</label>
+
+   <label><input type="checkbox"> Ele destrói ou esconde seus documentos, roupas, celular ou coisas de trabalho?</label>
+   <label><input type="checkbox" data-risk="1"> Ele ameaça ou machuca seus filhos, parentes ou animais para atingir você?</label>
+   <label><input type="checkbox" data-risk="1"> Ele tem arma de fogo ou acesso fácil a uma?</label>
+   <label><input type="checkbox" data-risk="1"> As agressões ou ameaças estão ficando mais frequentes ou mais graves?</label>
+   <button class="qbtn" id="qbtn">Ver resultado</button> <button type="button" class="opt" id="qclear">Limpar respostas</button>
+
+   <div class="note" id="qres" hidden></div>
+
+  </div>
+
+ </section>
+
+
+ <section id="direitos" hidden>
+  <h2>Seus direitos</h2>
+  <div class="grid">
+   <div class="card"><h3>Lei Maria da Penha</h3><p>A Lei nº 11.340/2006 previne e combate a violência doméstica e familiar. Não exige casamento nem que vocês morem juntos, e protege também mulheres trans e relações entre mulheres.</p></div>
+   <div class="card"><h3>Medidas protetivas de urgência</h3><p>Afastamento do agressor da casa, proibição de aproximação e contato, suspensão do porte de arma, restrição de visitas aos filhos e pensão provisória, entre outras.</p></div>
+   <div class="card"><h3>Tornozeleira eletrônica</h3><p>Desde 2026, o monitoramento do agressor é uma medida protetiva própria, com alerta à vítima e à polícia se ele entrar na área proibida.</p></div>
+   <div class="card"><h3>Descumprir a medida é crime</h3><p>Se ele se aproximar ou fizer contato quando está proibido, registre e acione a polícia. Pode haver prisão.</p></div>
+   <div class="card"><h3>Feminicídio</h3><p>Desde 2024 é um crime próprio (Lei nº 14.994/2024), com pena de 20 a 40 anos de prisão, que pode ser aumentada.</p></div>
+   <div class="card"><h3>Vicaricídio</h3><p>Desde 2026, matar filho, parente ou outra pessoa próxima para fazer a mulher sofrer, puni-la ou controlá-la é crime, com pena de 20 a 40 anos.</p></div>
+   <div class="card"><h3>Trabalho</h3><p>O juiz pode garantir a manutenção do seu vínculo de emprego por até 6 meses quando for preciso se afastar. Servidoras têm prioridade para remoção.</p></div>
+   <div class="card"><h3>Filhos na escola</h3><p>Seus dependentes têm prioridade para matrícula ou transferência para uma escola perto do seu novo endereço.</p></div>
+  </div>
+  <h2 style="margin-top:28px">Como funciona o pedido de proteção</h2>
+  <div class="card"><ul>
+   <li><b>Conte o que aconteceu</b> na Delegacia da Mulher, em qualquer delegacia, na Defensoria Pública ou no Ministério Público.</li>
+   <li><b>Peça a medida protetiva</b> e informe se há ameaças, arma, agressões anteriores ou crianças em risco.</li>
+   <li><b>O pedido vai ao juiz</b>, que tem até 48 horas para decidir.</li>
+   <li><b>Guarde uma cópia da decisão</b> com você. Se ele descumprir, ligue 190.</li>
+  </ul></div>
+  <div class="note"><b>Não deixe o tempo passar:</b> nos crimes de violência doméstica que dependem da sua queixa ou representação, o prazo agora é de 12 meses (antes eram 6). Procure orientação cedo para saber como ele se conta no seu caso. A medida protetiva pode ser pedida sempre que houver risco.</div>
+  <h2 style="margin-top:28px">Em caso de violência sexual</h2>
+  <div class="note"><b>Procure um hospital ou serviço de saúde do SUS o quanto antes, de preferência em até 72 horas.</b> Há prevenção de HIV e outras infecções e contracepção de emergência. <b>Não é preciso boletim de ocorrência</b> para ser atendida. Mesmo que já tenha passado mais tempo, procure atendimento. Em caso de gravidez resultante de estupro, a lei permite a interrupção, também pelo SUS.</div>
+  <h2 style="margin-top:28px">Perguntas frequentes</h2>
+  <details><summary>Preciso de advogado para pedir medida protetiva?</summary><p>Não. Você pode pedir na delegacia, e a Defensoria Pública oferece orientação e acompanhamento gratuitos.</p></details>
+  <details><summary>Posso denunciar sem me identificar?</summary><p>Sim. O Ligue 180 aceita denúncias anônimas. Para pedir medida protetiva, é preciso se identificar.</p></details>
+  <details><summary>E se eu não tiver provas?</summary><p>Você pode registrar a ocorrência mesmo assim. Mensagens, áudios, fotos, testemunhas e atendimentos médicos ajudam.</p></details>
+  <details><summary>Posso desistir da denúncia?</summary><p>Depende do crime. Na lesão corporal em violência doméstica, o processo segue mesmo que a vítima desista. Nos casos em que é possível se retratar, isso é confirmado diante do juiz, antes de a denúncia ser recebida, e só se você pedir.</p></details>
+  <details><summary>A lei vale só para mulheres casadas?</summary><p>Não. Vale para namoradas, companheiras e ex, e também para violência praticada por pai, filho, irmão, outros familiares ou pessoas da convivência doméstica.</p></details>
+  <details><summary>Violência psicológica também é crime?</summary><p>Sim. Causar dano emocional à mulher com ameaças, humilhação, manipulação, isolamento ou controle é crime (artigo 147-B do Código Penal).</p></details>
+  <details><summary>Posso sair de casa? Perco meus direitos?</summary><p>Sair para se proteger da violência não tira, por si só, a guarda dos filhos nem sua parte nos bens. Procure a Defensoria para formalizar guarda, pensão e partilha.</p></details>
+ </section>
+
+ <section id="seguranca" hidden>
+  <h2>Plano de segurança</h2>
+  <p>Pensar antes no que fazer ajuda a agir em um momento de medo. Adapte à sua realidade; um serviço de atendimento à mulher pode montar o plano com você.</p>
+  <div class="grid">
+   <div class="card"><h3>No dia a dia</h3><ul><li>Combine uma palavra-código com alguém de confiança para pedir que chame a polícia</li><li>Ensine as crianças a ligar 190 e dizer o endereço</li><li>Decida para onde ir se precisar sair às pressas</li><li>Conte a uma pessoa de confiança o que está acontecendo</li></ul></div>
+   <div class="card"><h3>Durante uma agressão</h3><ul><li>Tente ir para um lugar com saída</li><li>Evite cozinha, banheiro e locais com objetos perigosos</li><li>Grite por ajuda e ligue 190 assim que puder</li><li>Depois, procure atendimento médico. Aperto no pescoço exige avaliação mesmo sem marcas</li></ul></div>
+   <div class="card"><h3>Depois de se afastar</h3><ul><li>Leve sempre a cópia da medida protetiva</li><li>Avise escola, trabalho e vizinhos de confiança</li><li>Mude rotinas e trajetos</li><li>Registre todo descumprimento</li></ul></div>
+   <div class="card"><h3>Segurança digital</h3><ul><li>Troque senhas em um aparelho que ele não acesse</li><li>Revise o compartilhamento de localização e os dispositivos conectados</li><li>Cuidado: apagar tudo ou bloquear de repente pode alertar o agressor</li><li>Salve provas em um e-mail ou nuvem que só você conheça</li></ul></div>
+  </div>
+  <h2 style="margin-top:28px">Bolsa de emergência</h2>
+  <p>Se for seguro, deixe estes itens separados ou com alguém de confiança. As marcações não são salvas.</p>
+  <div class="card" id="bag">
+   <progress id="bbar" max="7" value="0" aria-label="Itens separados"></progress>
+   <p class="count" id="bnum" aria-live="polite">0 de 7 itens separados</p>
+   <label><input type="checkbox"> RG, CPF e certidões (seus e dos filhos)</label>
+   <label><input type="checkbox"> Cartão do SUS, receitas e remédios</label>
+   <label><input type="checkbox"> Cartão do banco e algum dinheiro</label>
+   <label><input type="checkbox"> Chaves de casa e do carro</label>
+   <label><input type="checkbox"> Celular, carregador e números anotados em papel</label>
+   <label><input type="checkbox"> Algumas roupas e itens das crianças</label>
+   <label><input type="checkbox"> Cópias da medida protetiva, boletins e provas</label>
+  </div>
+  <div class="note">Sair sem a bolsa é melhor do que ficar em perigo. Sua vida vem primeiro.</div>
+ </section>
+
+ <section id="ajuda" hidden>
+
+  <h2>Peça ajuda</h2>
+
+  <div class="help urgent"><div><b>190 · Polícia Militar</b><span>Emergência: agressão acontecendo ou risco imediato</span></div><a href="tel:190" class="call" data-num="190">Ligar</a></div>
+
+  <div class="help"><div><b>180 · Central de Atendimento à Mulher</b><span>Gratuito, 24h, todos os dias. Denúncia pode ser anônima.</span></div><a href="tel:180" class="call" data-num="180">Ligar</a></div>
+
+  <div class="help"><div><b>WhatsApp do Ligue 180</b><span>(61) 9610-0180: denúncias, informações e endereços de serviços</span></div><a href="https://wa.me/5561996100180" target="_blank" rel="noopener">Abrir</a></div>
+
+  <div class="help"><div><b>100 · Disque Direitos Humanos</b><span>Também recebe denúncias de violações de direitos</span></div><a href="tel:100" class="call" data-num="100">Ligar</a></div>
+
+  <div class="help"><div><b>197 · Polícia Civil</b><span>Informações e denúncias de crimes (disponibilidade pode variar por estado)</span></div><a href="tel:197">Ligar</a></div>
+  <div class="help"><div><b>192 · SAMU</b><span>Urgência médica: ferimentos, desmaio, falta de ar</span></div><a href="tel:192">Ligar</a></div>
+  <div class="help"><div><b>188 · CVV</b><span>Apoio emocional gratuito, 24h. Se pensar em se ferir ou em não viver mais, ligue</span></div><a href="tel:188">Ligar</a></div>
+  <div class="help"><div><b>E-mail do Ligue 180</b><span>central180@mulheres.gov.br</span></div><a href="mailto:central180@mulheres.gov.br" target="_blank" rel="noopener">Escrever</a></div>
+  <div class="help"><div><b>Atendimento em Libras</b><span>Videochamada para mulheres surdas</span></div><a href="https://www.gov.br/mulheres/pt-br/ligue180/libras" target="_blank" rel="noopener">Abrir</a></div>
+  <h2 style="margin-top:28px">Onde ir pessoalmente</h2>
+  <div class="grid">
+   <div class="card"><h3>Delegacia da Mulher (DEAM)</h3><p>Registra a ocorrência e pede a medida protetiva. Se não houver na sua cidade, vá a qualquer delegacia.</p></div>
+   <div class="card"><h3>Defensoria Pública</h3><p>Orientação jurídica gratuita: medida protetiva, divórcio, guarda e pensão.</p></div>
+   <div class="card"><h3>Ministério Público</h3><p>Recebe denúncias e pode pedir proteção.</p></div>
+   <div class="card"><h3>Centro de Referência da Mulher</h3><p>Acolhimento psicológico, social e orientação, mesmo sem denúncia.</p></div>
+   <div class="card"><h3>CRAS e CREAS</h3><p>Assistência social, benefícios e encaminhamento para abrigo.</p></div>
+   <div class="card"><h3>Casa da Mulher Brasileira</h3><p>Reúne vários serviços em um só lugar, nas cidades onde existe.</p></div>
+   <div class="card"><h3>UBS e hospitais</h3><p>Cuidado de saúde física e mental pelo SUS.</p></div>
+  </div>
+  <div class="note">Não sabe qual é o serviço mais próximo? O Ligue 180 informa os endereços.</div>
+  <h2 style="margin-top:24px">Quer ajudar alguém?</h2>
+
+  <div class="grid">
+
+   <div class="card"><h3>Escute sem julgar</h3><p>Acredite no que ela conta e não a culpe. Respeite o tempo dela.</p></div>
+
+   <div class="card"><h3>Informe os canais</h3><p>Compartilhe o 180 e o 190 e ofereça acompanhá-la até a delegacia ou a rede de apoio.</p></div>
+
+   <div class="card"><h3>Em caso de agressão</h3><p>Se presenciar ou ouvir, ligue 190. Em briga de marido e mulher, se mete a colher, sim. Não se coloque em risco.</p></div>
+   <div class="card"><h3>O que dizer</h3><p>“Eu acredito em você.” “A culpa não é sua.” “Como posso ajudar?” “Estou aqui quando precisar.”</p></div>
+   <div class="card"><h3>O que evitar</h3><p>Não pergunte o que ela fez para provocar, não pressione, não confronte o agressor e não conte a história a outras pessoas sem necessidade.</p></div>
+
+  </div>
+
+ </section>
+
+</main>
+
+<footer><p><b>Você não está sozinha</b> · Conteúdo revisado em dezembro de 2026. Leis mudam: confirme seu caso com a Defensoria Pública.<br>Fontes: <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm" target="_blank" rel="noopener">Lei Maria da Penha</a> · <a href="https://www.planalto.gov.br/CCiVil_03/_Ato2023-2026/2024/Lei/L14994.htm" target="_blank" rel="noopener">Lei 14.994/2024</a> · <a href="https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres" target="_blank" rel="noopener">Ligue 180 (gov.br)</a></p>Se você corre perigo agora, ligue 190. Este site é informativo e não substitui atendimento profissional. Dica de segurança: limpe o histórico do navegador se alguém monitora seu celular.</footer>
+
+
+<div id="sheet" hidden>
+
+ <div class="box" role="dialog" aria-modal="true" aria-labelledby="snum">
+
+  <p>Ligar para</p>
+
+  <div class="num" id="snum"></div>
+
+  <p>No celular, toque em “Chamar”. No computador, disque este número no seu telefone.</p>
+
+  <div class="row"><a class="go" id="sgo" href="#" target="_top">Chamar</a><button id="scopy" type="button">Copiar</button></div>
+
+  <button class="close" id="sclose" type="button">Fechar</button>
+
+ </div>
+
+</div>
+
+
+<script>
+
+(function(){
+
+ var tabs=document.querySelectorAll('nav button'),ids=['entenda','direitos','seguranca','ajuda'];
+
+ function show(id){
+
+  if(ids.indexOf(id)<0)id='entenda';
+
+  ids.forEach(function(i){document.getElementById(i).hidden=(i!==id)});
+
+  tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===id))});
+
+ }
+
+ tabs.forEach(function(b){b.addEventListener('click',function(){try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}show(b.dataset.t)})});
+
+ window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+ show(location.hash.slice(1));
+
+
+
+
+ /* Ligações: abre o discador e, por garantia, mostra o número com botões Chamar/Copiar */
+
+ var sheet=document.getElementById('sheet'),snum=document.getElementById('snum'),sgo=document.getElementById('sgo'),scopy=document.getElementById('scopy');
+
+ function openSheet(num){
+
+  snum.textContent=num;sgo.setAttribute('href','tel:'+num);scopy.textContent='Copiar';
+
+  sheet.hidden=false;
+
+ }
+
+ function closeSheet(){sheet.hidden=true}
+
+ document.addEventListener('click',function(e){
+
+  var a=e.target.closest&&e.target.closest('a[href^="tel:"]');
+
+  if(!a||a.id==='sgo')return;
+
+  e.preventDefault();
+
+  var num=a.getAttribute('href').slice(4);
+
+  openSheet(num);
+
+  try{window.open('tel:'+num,'_top')}catch(err){}
+
+ });
+
+ sgo.addEventListener('click',function(e){
+
+  e.preventDefault();
+
+  try{window.open(sgo.getAttribute('href'),'_top')}catch(err){location.href=sgo.getAttribute('href')}
+
+ });
+
+ scopy.addEventListener('click',function(){
+
+  var n=snum.textContent;
+
+  function ok(){scopy.textContent='Copiado ✓'}
+
+  function fallback(){
+
+   var t=document.createElement('textarea');t.value=n;t.style.position='fixed';t.style.opacity='0';
+
+   document.body.appendChild(t);t.select();
+
+   try{document.execCommand('copy');ok()}catch(err){scopy.textContent=n}
+
+   document.body.removeChild(t);
+
+  }
+
+  try{navigator.clipboard.writeText(n).then(ok,fallback)}catch(err){fallback()}
+
+ });
+
+ document.getElementById('sclose').addEventListener('click',closeSheet);
+
+ sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet()});
+
+
+ /* Uma entrada por pergunta, na ordem: [tipo de violência, orientação, é de alto risco] */
+ var itens=[
+  ['psicológica','Controlar celular e contatos não é cuidado. Revise senhas só quando for seguro.'],
+  ['psicológica','O isolamento enfraquece sua rede de apoio. Tente manter contato com alguém de confiança.'],
+  ['psicológica e moral','Humilhação e culpa constantes machucam. Você não merece ser tratada assim.'],
+  ['patrimonial e psicológica','Controlar dinheiro, trabalho ou estudo cria dependência. A Defensoria e o CRAS podem orientar.'],
+  ['sexual','Procure um serviço de saúde, mesmo que tenha sido há algum tempo. Não precisa de boletim de ocorrência.',1],
+  ['física','Agressões podem se agravar. Aperto no pescoço exige avaliação médica, mesmo sem marcas.',1],
+  ['psicológica (ameaça)','Leve ameaças a sério. Guarde mensagens e peça medida protetiva.',1],
+  ['psicológica','O medo é um sinal importante. Confie no que você sente.',1],
+  ['patrimonial','Guarde documentos e itens essenciais com alguém de confiança.'],
+  ['vicária','Proteja também crianças, parentes e animais, e avise a escola ou quem cuida deles.',1],
+  ['','Arma ao alcance aumenta muito o risco. Informe isso ao pedir proteção: o juiz pode suspender o porte.',1],
+  ['','Quando a violência aumenta, o risco também aumenta. Procure ajuda o quanto antes.',1]];
+ document.getElementById('qbtn').addEventListener('click',function(){
+  var m=[],tipos=[],graves=0;
+  document.querySelectorAll('#quiz input').forEach(function(c,i){
+   if(!c.checked)return;
+   m.push(itens[i]);if(itens[i][2])graves++;
+   itens[i][0].replace(/ \(.*\)/,'').split(' e ').forEach(function(t){if(t&&tipos.indexOf(t)<0)tipos.push(t)});
+  });
+  var n=m.length,t;
+  if(!n)t='<b>Você não marcou nenhuma situação.</b> Se algo te incomoda ou assusta, mesmo fora da lista, vale conversar com o <a href="tel:180">180</a>.';
+  else{
+   if(graves>=3)t='<b>🔴 Risco muito alto.</b> Sua segurança vem primeiro. Se há perigo agora, ligue <a href="tel:190">190</a>. Procure hoje uma delegacia ou o <a href="tel:180">180</a> e peça medida protetiva.';
+   else if(graves)t='<b>🟠 Risco alto.</b> Há sinais sérios. Fale com o <a href="tel:180">180</a> ou vá a uma delegacia para pedir proteção. Em perigo imediato, ligue <a href="tel:190">190</a>.';
+   else if(n>=3)t='<b>🟡 Várias situações de violência.</b> Mesmo sem agressão física, isso é sério e pode se agravar. O <a href="tel:180">180</a> ou um Centro de Referência da Mulher podem te acolher.';
+   else t='<b>🔵 Sinais de alerta.</b> Preste atenção e converse com alguém de confiança. O <a href="tel:180">180</a> também tira dúvidas, com sigilo.';
+   t+='<p><b>Você marcou '+n+(n>1?' situações':' situação')+'.</b>'+(tipos.length?' Tipos de violência que podem estar presentes: '+tipos.join(', ')+'.':'')+'</p>';
+   t+='<ul>'+m.map(function(x){return '<li>'+x[1]+'</li>'}).join('')+'</ul>';
+   t+='<p>'+ir('seguranca')+'Ver o plano de segurança</a></p>';
+  }
+  t+='<p><small>Este teste é só uma orientação e não mede com precisão o seu risco. Se você sente medo, procure ajuda, qualquer que seja o resultado.</small></p>';
+  var r=document.getElementById('qres');r.innerHTML=t;r.hidden=false;
+ });
+ document.getElementById('quiz').addEventListener('change',function(){document.getElementById('qres').hidden=true});
+
+ function $(i){return document.getElementById(i)}
+ function press(box,b){box.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}
+ function ir(id){return '<a href="#'+id+'" data-ir="'+id+'">'}
+
+ var guia={
+  perigo:'<b>Ligue agora para <a href="tel:190">190</a>.</b> Se puder, vá para um lugar com saída ou para perto de outras pessoas. Se estiver ferida, ligue <a href="tel:192">192</a>.',
+  duvida:'Sua dúvida já merece atenção. '+ir('quiz')+'Faça o teste “Isso é violência?”</a> ou converse com o <a href="tel:180">180</a>.',
+  denunciar:'Ligue <a href="tel:180">180</a> ou vá a uma delegacia. Veja '+ir('direitos')+'como pedir proteção</a> e '+ir('seguranca')+'monte seu plano de segurança</a>.',
+  amiga:'Escute sem julgar e diga que acredita nela. '+ir('ajuda')+'Veja como apoiar</a>. Se houver agressão acontecendo, ligue <a href="tel:190">190</a>.'};
+ $('guia').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-g]');
+  if(b){press($('guia'),b);$('gres').innerHTML=guia[b.dataset.g];$('gres').hidden=false}
+ });
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[data-ir]');if(!a)return;
+  e.preventDefault();var id=a.dataset.ir,quiz=id==='quiz';
+  show(quiz?'entenda':id);
+  (quiz?$('quiz'):$(id)).scrollIntoView();
+ });
+
+ var fases=['Irritação, ciúme, críticas e ameaças. A mulher tenta evitar conflitos e sente que precisa “pisar em ovos”.',
+  'A agressão acontece: física, verbal, sexual, psicológica ou patrimonial. Se houver perigo, ligue <a href="tel:190">190</a>.',
+  'Pedidos de desculpa, promessas e carinho. A esperança de mudança dificulta a saída, e o ciclo pode recomeçar.'];
+ $('fres').innerHTML=fases[0];
+ $('ciclo').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-f]');
+  if(b){press($('ciclo'),b);$('fres').innerHTML=fases[b.dataset.f]}
+ });
+
+ var qs=[['Se ele só faz isso quando bebe, a culpa é da bebida.',0,'Álcool e drogas podem agravar episódios, mas não causam nem justificam a violência.'],
+  ['Controlar o celular e as amizades pode ser violência.',1,'Controle e isolamento são formas de violência psicológica.'],
+  ['Se fosse tão ruim, ela já teria ido embora.',0,'Medo, dependência financeira, filhos e ameaças dificultam muito a saída.'],
+  ['Pode existir estupro dentro do casamento.',1,'Toda relação sexual precisa de consentimento.'],
+  ['Sem marca no corpo, não é violência.',0,'A lei também reconhece as violências psicológica, sexual, patrimonial, moral e vicária.'],
+  ['Qualquer pessoa pode denunciar pelo 180.',1,'A denúncia pode ser feita por vizinhos, amigos ou familiares, inclusive sem se identificar.']];
+ var j=0,pts=0,fim=false,jbs=$('jogo').querySelectorAll('button[data-a]'),jn=$('jnext');
+ function pergunta(){
+  $('jq').textContent=qs[j][0];$('jnum').textContent='Pergunta '+(j+1)+' de '+qs.length;$('jbar').value=j;
+  jbs.forEach(function(b){b.disabled=false;b.hidden=false;b.setAttribute('aria-pressed','false')});
+  $('jres').hidden=true;jn.hidden=true;
+ }
+ jbs.forEach(function(b){b.addEventListener('click',function(){
+  var ok=Number(b.dataset.a)===qs[j][1];if(ok)pts++;
+  jbs.forEach(function(x){x.disabled=true});b.setAttribute('aria-pressed','true');
+  $('jres').innerHTML='<b>'+(ok?'✓ Isso mesmo. ':'Na verdade, é '+(qs[j][1]?'verdade':'mito')+'. ')+'</b>'+qs[j][2];
+  $('jres').hidden=false;$('jbar').value=j+1;
+  jn.textContent=j<qs.length-1?'Próxima':'Ver meu resultado';jn.hidden=false;
+ })});
+ jn.addEventListener('click',function(){
+  if(fim){fim=false;j=0;pts=0;pergunta();return}
+  if(j<qs.length-1){j++;pergunta();return}
+  fim=true;$('jq').textContent='Você acertou '+pts+' de '+qs.length+'. Informação compartilhada protege.';
+  jbs.forEach(function(b){b.hidden=true});$('jres').hidden=true;$('jnum').textContent='Fim';jn.textContent='Jogar de novo';
+ });
+ pergunta();
+
+ function conta(){
+  var n=document.querySelectorAll('#quiz input:checked').length;
+  $('qcount').textContent=n?n+(n>1?' situações marcadas':' situação marcada'):'Nenhuma situação marcada';
+  var m=document.querySelectorAll('#bag input:checked').length;
+  $('bbar').value=m;$('bnum').textContent=m+' de 7 itens separados';
+ }
+ document.addEventListener('change',conta);
+ $('qclear').addEventListener('click',function(){
+  document.querySelectorAll('#quiz input').forEach(function(c){c.checked=false});$('qres').hidden=true;conta();
+ });
+})();
+
+</script>
+
+</body>
+
+</html>
